@@ -1,0 +1,35 @@
+/* =====================================================
+   OUAKAM.SHOP : LE SEUL FICHIER À MODIFIER
+   ===================================================== */
+
+/* 1. VOTRE BOUTIQUE */
+const BOUTIQUE = {
+  whatsapp: "",          // avec 221, sans + ni espace. Exemple : "221770000000"
+  adresse: "Ouakam, Dakar",
+  horaires: "",          // Exemple : "Lundi au samedi, 9h à 20h"
+  fraisLivraison: null   // Exemple : 1000   (null = "à confirmer", 0 = gratuite)
+};
+
+/* 2. VOS PRODUITS
+   Copiez le modèle ci-dessous entre [ et ] pour chaque produit.
+   N'oubliez pas la virgule après chaque }
+
+  {
+    id: "ventilateur-1",            // unique, sans espace ni accent
+    nom: "Ventilateur sur pied",
+    marque: "Marque",
+    categorie: "Maison",            // Téléphones, Télé et son, Froid, Cuisine ou Maison
+    prix: 25000,                    // sans espace ni FCFA
+    photo: "ventilateur-1.jpg",     // la photo va dans le dossier images
+    description: "Une ou deux phrases simples.",
+    etat: "Neuf",
+    garantie: "",                   // laissez vide si pas de garantie
+    disponible: true                // false = affiche "Rupture de stock"
+  },
+
+   NE METTEZ JAMAIS le nom du fournisseur ni le prix d'achat ici :
+   tout le monde peut lire ce fichier.
+*/
+const PRODUITS = [
+
+];

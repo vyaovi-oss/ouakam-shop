@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panier | Ouakam.Shop</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="entete"></header>
+<main class="large">
+<h1>Panier</h1>
+<div id="articles"></div>
+<form id="commande" hidden>
+<div>
+<h2>Livraison à Ouakam</h2>
+<div class="champs">
+<label>Nom<input name="nom" autocomplete="name" required></label>
+<label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+<label>Quartier et repère<input name="lieu" placeholder="Ex. : Mamelles, près de la pharmacie" required></label>
+</div>
+<fieldset>
+<legend>Paiement à la réception</legend>
+<label><input type="radio" name="paiement" value="Espèces" checked>Espèces</label>
+<label><input type="radio" name="paiement" value="Wave">Wave</label>
+<label><input type="radio" name="paiement" value="Orange Money">Orange Money</label>
+</fieldset>
+</div>
+<aside>
+<h2>Votre commande</h2>
+<div><span>Articles</span><span id="sousTotal"></span></div>
+<div><span>Livraison</span><span id="frais"></span></div>
+<div class="total"><span id="labelTotal">Total</span><span id="total"></span></div>
+<button class="bouton grand">Commander sur WhatsApp</button>
+<p id="info" role="status">Vous ne payez rien maintenant. Nous confirmons la disponibilité avec vous.</p>
+</aside>
+</form>
+</main>
+<footer id="pied"></footer>
+<script src="produits.js"></script>
+<script src="boutique.js"></script>
+</body>
+</html>
