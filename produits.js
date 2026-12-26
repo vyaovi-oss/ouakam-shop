@@ -22,7 +22,7 @@ const BOUTIQUE = {
     id: "ventilateur-1",            // unique, sans espace ni accent
     nom: "Ventilateur sur pied",
     marque: "Marque",
-    categorie: "Électroménager",          // Électronique, Électroménager ou Maison et sanitaire
+    categorie: "Électroménager",          // Électronique, Électroménager, Maison ou Sanitaire
     prix: 25000,                    // sans espace ni FCFA
     photo: "ventilateur-1.jpg",     // la photo va dans le dossier images
     description: "Une ou deux phrases simples.",

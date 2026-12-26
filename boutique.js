@@ -1,11 +1,11 @@
 /* Fonctionnement du site : ne pas modifier */
 (function () {
   "use strict";
-  const CATEGORIES = ["Électronique", "Électroménager", "Maison et sanitaire"];
+  const CATEGORIES = ["Électronique", "Électroménager", "Maison", "Sanitaire"];
   const params = new URLSearchParams(location.search);
   const demo = params.get("demo") === "1";
   const produits = demo
-    ? [["Smartphone", 0], ["Écouteurs", 0], ["Ventilateur", 1], ["Mixeur", 1], ["Robinet", 2], ["Pommeau de douche", 2]].map((d, i) => ({ id: "exemple-" + i, nom: "Exemple : " + d[0], marque: "Marque", categorie: CATEGORIES[d[1]], prix: (i + 1) * 10000, description: "Produit d'exemple pour tester le site.", etat: "Neuf", garantie: "", disponible: i !== 3 }))
+    ? [["Smartphone", 0], ["Écouteurs", 0], ["Ventilateur", 1], ["Mixeur", 1], ["Lampe", 2], ["Rideau", 2], ["Robinet", 3], ["Pommeau de douche", 3]].map((d, i) => ({ id: "exemple-" + i, nom: "Exemple : " + d[0], marque: "Marque", categorie: CATEGORIES[d[1]], prix: (i + 1) * 10000, description: "Produit d'exemple pour tester le site.", etat: "Neuf", garantie: "", disponible: i !== 3 }))
     : PRODUITS.filter((p) => p && p.id && p.nom);
   const CLE = demo ? "ouakam-panier-demo" : "ouakam-panier";
   const suite = demo ? "demo=1" : "";
