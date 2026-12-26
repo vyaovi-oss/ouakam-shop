@@ -78,6 +78,10 @@
     let q = params.get("q") || "";
     let cat = CATEGORIES.includes(params.get("cat")) ? params.get("cat") : "";
     $("q").value = q;
+    if (q || cat) { // résultats de recherche : la bannière laisse la place aux produits
+      $("banniere").remove();
+      const t = document.querySelector(".titre"), n = document.createElement("h1"); n.className = "titre"; n.textContent = q ? "Résultats pour « " + q + " »" : cat; t.replaceWith(n);
+    }
     const presentes = [...new Set(CATEGORIES.concat(produits.map((p) => p.categorie)))].filter(Boolean);
       const dessiner = () => {
         $("categories").innerHTML = [""].concat(presentes).map((c) => '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c || "Tous les produits") + "</button>").join("");
@@ -94,6 +98,7 @@
       $("categories").addEventListener("click", (e) => {
         const b = e.target.closest("[data-cat]"); if (!b) return;
         cat = b.dataset.cat; q = ""; $("q").value = ""; dessiner();
+        document.querySelector(".titre").textContent = cat || "Nos produits";
         [...$("categories").children].find((x) => x.dataset.cat === cat).focus();
       });
       $("grille").addEventListener("click", (e) => {
