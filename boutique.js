@@ -80,13 +80,23 @@
       "<h2>Adresse</h2><p>" + esc(BOUTIQUE.adresse) + "</p>" + (BOUTIQUE.horaires ? "<h2>Horaires</h2><p>" + esc(BOUTIQUE.horaires) + "</p>" : "");
   }
 
+  /* Bouton WhatsApp fixe (absent du panier, pour ne pas gêner la commande) */
+  if (numero && !$("articles")) {
+    const vu = $("fiche") && trouver(params.get("id"));
+    const b = document.createElement("a");
+    b.className = "wa"; b.href = wa(vu ? "Bonjour, j'ai une question sur : " + vu.nom : "Bonjour, j'ai une question.");
+    b.innerHTML = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a8.500 8.500 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01"/></svg><span>WhatsApp</span>';
+    b.setAttribute("aria-label", "Écrire à Ouakam Shop sur WhatsApp");
+    document.body.appendChild(b);
+  }
+
   /* Accueil */
   if ($("grille")) {
     let q = params.get("q") || "";
     let cat = CATEGORIES.includes(params.get("cat")) ? params.get("cat") : "";
     $("q").value = q;
     if (q || cat) { // résultats de recherche : la bannière laisse la place aux produits
-      $("banniere").remove();
+      $("banniere").remove(); $("rassure").remove();
       const t = document.querySelector(".titre"), n = document.createElement("h1"); n.className = "titre"; n.textContent = q ? "Résultats pour « " + q + " »" : cat; t.replaceWith(n);
     }
     const presentes = [...new Set(CATEGORIES.concat(produits.map((p) => p.categorie)))].filter(Boolean);

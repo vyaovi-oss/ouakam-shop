@@ -130,3 +130,24 @@ html{scroll-behavior:smooth}
   .banniere .bouton{width:100%}
   .vitrine{max-width:none;padding:20px 0 24px;gap:10px}
 }
+
+.rassure{border-bottom:1px solid #dde1e6}
+.rassure ul{list-style:none;margin:0 auto;padding-top:20px;padding-bottom:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
+.rassure li{display:flex;align-items:center;gap:14px}
+.rassure svg{flex:none}
+.rassure strong{display:block}
+.rassure span{color:#4a525c;font-size:14px}
+.rassure strong{color:#1f2328;font-size:15px}
+.astuces{margin-top:52px}
+.titre2{margin:0 0 14px;font-size:24px}
+.astuces div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.astuces div a{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid #dde1e6;border-radius:4px;color:#1f2328;text-decoration:none}
+.astuces div a:hover{border-color:#0b2a5b}
+.astuces strong{color:#0b2a5b;font-size:16px;line-height:1.35}
+.astuces span{color:#4a525c}
+.wa{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 16px;border-radius:25px;background:#0f7a43;color:#fff;font-weight:500;text-decoration:none;box-shadow:0 3px 12px rgba(11,42,91,.28)}
+.wa:hover{background:#0a5f34}
+@media (max-width:700px){
+  .rassure ul,.astuces div{grid-template-columns:minmax(0,1fr)}
+  #pied{padding-bottom:64px}
+}
