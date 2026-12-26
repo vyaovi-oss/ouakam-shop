@@ -40,6 +40,10 @@
     ? '<img src="images/' + encodeURIComponent(p.photo) + '" alt="' + esc(p.nom) + '"' + (prefixe ? "" : ' loading="lazy"') + ">"
     : "<span>Photo à venir</span>";
 
+  const MENU = [["index.html", "Produits"], ["commander.html", "Comment commander"], ["livraison.html", "Livraison et paiement"], ["contact.html", "Contact"]];
+  const ici = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  const liens = MENU.map((m) => '<a href="' + page(m[0]) + '"' + (m[0].replace(".html", "") === ici ? ' aria-current="page"' : "") + ">" + m[1] + "</a>").join("");
+
   /* En-tête et pied de page */
   $("entete").innerHTML =
     '<div class="bandeau"><div class="large"><span>Livraison à Ouakam : <strong>' + livraison.replace("À partir", "à partir") + '</strong>. Paiement à la réception.</span>' +
@@ -47,11 +51,19 @@
     '<div class="large barre"><a class="logo" href="' + page("index.html") + '"><img src="logo.svg" alt="Ouakam Shop, accueil" width="168" height="46"></a>' +
     '<form class="recherche" role="search" action="index.html">' + (demo ? '<input type="hidden" name="demo" value="1">' : "") +
     '<input type="search" name="q" id="q" aria-label="Rechercher un produit" placeholder="Rechercher un produit"><button aria-label="Rechercher"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>' +
-    '<a class="panier" href="' + page("panier.html") + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7.5H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16" cy="19.5" r="1.3"/></svg><span id="compteur" aria-live="polite">Panier</span></a></div>';
+    '<a class="panier" href="' + page("panier.html") + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7.5H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16" cy="19.5" r="1.3"/></svg><span id="compteur" aria-live="polite">Panier</span></a></div><nav class="menu large" aria-label="Menu">' + liens + "</nav>";
   $("pied").innerHTML = '<div class="large"><div><strong>Ouakam Shop</strong><br>' + esc(BOUTIQUE.adresse) + "</div>" +
     (numero || BOUTIQUE.horaires ? "<div><strong>Contact</strong><br>" + (numero ? '<a href="' + wa("Bonjour, j'ai une question.") + '">WhatsApp : +' + esc(numero) + "</a><br>" : "") + esc(BOUTIQUE.horaires) + "</div>" : "") +
-    "<div><strong>Paiement à la réception</strong><br>Espèces, Wave, Orange Money</div></div>";
+    "<div><strong>Paiement à la réception</strong><br>Espèces, Wave, Orange Money</div><nav aria-label='Informations'><strong>Informations</strong><br>" + liens.replace(/<\/a>/g, "</a><br>") + "</nav></div>";
   compteur();
+
+  document.querySelectorAll("[data-livraison]").forEach((e) => { e.textContent = livraison.replace("À partir", "à partir"); });
+  if ($("contact")) {
+    $("contact").innerHTML = "<h2>WhatsApp</h2>" + (numero
+      ? "<p>+" + esc(numero) + '</p><a class="bouton" href="' + wa("Bonjour, j'ai une question.") + '">Écrire sur WhatsApp</a>'
+      : "<p>Notre numéro sera affiché ici à l'ouverture de la boutique.</p>") +
+      "<h2>Adresse</h2><p>" + esc(BOUTIQUE.adresse) + "</p>" + (BOUTIQUE.horaires ? "<h2>Horaires</h2><p>" + esc(BOUTIQUE.horaires) + "</p>" : "");
+  }
 
   /* Accueil */
   if ($("grille")) {

@@ -10,6 +10,8 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid #7fb2ec;outline-offset:2px}
 .large{width:100%;max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
 main.large{padding-top:28px;padding-bottom:48px}
+main.info{max-width:1180px}
+main.info>*{max-width:680px}
 
 .bandeau{background:#f3f5f7;color:#4a525c;font-size:13px}
 .bandeau .large{padding-top:8px;padding-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px}
@@ -21,6 +23,16 @@ main.large{padding-top:28px;padding-bottom:48px}
 .recherche input[type=search]{flex:1;min-width:0;height:44px;padding:0 14px;border:0;background:#fff;font-size:16px}
 .recherche button{width:48px;border:0;background:#0b2a5b;display:flex;align-items:center;justify-content:center}
 .panier{min-height:44px;display:flex;align-items:center;gap:8px;color:#1f2328;font-weight:500;text-decoration:none}
+
+.menu{display:flex;flex-wrap:wrap;gap:0 26px;padding-bottom:6px}
+.menu a{display:flex;align-items:center;min-height:40px;color:#1f2328;font-weight:500;text-decoration:none}
+.menu a:hover,.menu a[aria-current]{color:#0b2a5b;text-decoration:underline;text-decoration-color:#f5821f;text-decoration-thickness:3px;text-underline-offset:7px}
+#pied nav a{display:inline-block;padding:3px 0}
+.info{font-size:16px}
+.info h2{margin:30px 0 8px}
+.info p{margin:0 0 12px}
+.info li{margin-bottom:10px}
+.info .bouton{margin-top:12px}
 
 .intro{margin:6px 0 16px;color:#4a525c}
 #categories{display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:22px}
