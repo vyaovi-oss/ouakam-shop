@@ -16,6 +16,10 @@
   const simple = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const numero = String(BOUTIQUE.whatsapp || "").replace(/\D/g, "");
   const wa = (texte) => "https://wa.me/" + numero + "?text=" + encodeURIComponent(texte);
+  const minimum = Number(BOUTIQUE.livraisonAPartirDe) || 0;
+  const livraison = typeof BOUTIQUE.fraisLivraison === "number"
+    ? (BOUTIQUE.fraisLivraison ? fcfa(BOUTIQUE.fraisLivraison) : "Gratuite")
+    : (minimum ? "À partir de " + fcfa(minimum) : "À confirmer");
   const trouver = (id) => produits.find((p) => p.id === id);
 
   let panier = {};
@@ -38,7 +42,7 @@
 
   /* En-tête et pied de page */
   $("entete").innerHTML =
-    '<div class="bandeau"><div class="large"><span>Livraison à Ouakam, paiement à la réception</span>' +
+    '<div class="bandeau"><div class="large"><span>Livraison à Ouakam : <strong>' + livraison.replace("À partir", "à partir") + '</strong>. Paiement à la réception.</span>' +
     (numero ? '<a href="' + wa("Bonjour, j'ai une question.") + '">WhatsApp : +' + esc(numero) + "</a>" : "") + "</div></div>" +
     '<div class="large barre"><a class="logo" href="' + page("index.html") + '"><img src="logo.svg" alt="Ouakam Shop, accueil" width="168" height="46"></a>' +
     '<form class="recherche" role="search" action="index.html">' + (demo ? '<input type="hidden" name="demo" value="1">' : "") +
@@ -89,7 +93,7 @@
     } else {
       document.title = p.nom + " | Ouakam Shop";
       let q = 1;
-      const details = [["Marque", p.marque], ["État", p.etat], ["Garantie", p.garantie], ["Livraison", "À Ouakam"], ["Paiement", "À la réception"]].filter((d) => d[1]);
+      const details = [["Marque", p.marque], ["État", p.etat], ["Garantie", p.garantie], ["Livraison à Ouakam", livraison], ["Paiement", "À la réception"]].filter((d) => d[1]);
       $("fiche").innerHTML = '<div class="photo grande">' + photo(p, true) + '</div><div class="texte"><h1>' + esc(p.nom) + '</h1><p class="prix">' + fcfa(p.prix) + "</p>" +
         (p.description ? "<p>" + esc(p.description) + "</p>" : "") +
         (p.disponible === false ? '<p class="rupture">Rupture de stock</p>' : '<div class="ligne"><span>Quantité</span><div class="quantite"><button type="button" id="moins" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div><button class="bouton grand" type="button" id="acheter">Ajouter au panier</button>') +
@@ -114,7 +118,7 @@
       $("articles").innerHTML = l.map(({ p, q }) => '<div class="article"><div class="photo mini">' + photo(p) + '</div><div class="nom"><strong>' + esc(p.nom) + "</strong><br>" + fcfa(p.prix) + '<br><button type="button" class="lien" data-id="' + esc(p.id) + '" data-n="0" aria-label="Retirer : ' + esc(p.nom) + '">Retirer</button></div><div class="quantite"><button type="button" data-id="' + esc(p.id) + '" data-n="' + (q - 1) + '" aria-label="Diminuer : ' + esc(p.nom) + '">−</button><span>' + q + '</span><button type="button" data-id="' + esc(p.id) + '" data-n="' + Math.min(99, q + 1) + '" aria-label="Augmenter : ' + esc(p.nom) + '">+</button></div></div>').join("") ||
         '<div class="vide"><h2>Votre panier est vide</h2><a class="bouton" href="' + page("index.html") + '">Voir les produits</a></div>';
       $("sousTotal").textContent = fcfa(l.reduce((s, x) => s + x.p.prix * x.q, 0));
-      $("frais").textContent = connus ? (frais ? fcfa(frais) : "Gratuite") : "À confirmer";
+      $("frais").textContent = livraison;
       $("total").textContent = fcfa(total());
       $("labelTotal").textContent = connus ? "Total" : "Total hors livraison";
     };

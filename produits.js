@@ -7,7 +7,9 @@ const BOUTIQUE = {
   whatsapp: "",          // avec 221, sans + ni espace. Exemple : "221770000000"
   adresse: "Ouakam, Dakar",
   horaires: "",          // Exemple : "Lundi au samedi, 9h à 20h"
-  fraisLivraison: null   // Exemple : 1000   (null = "à confirmer", 0 = gratuite)
+  livraisonAPartirDe: 650, // prix minimum de la livraison, en FCFA
+  fraisLivraison: null     // laissez null : le prix exact est confirmé sur WhatsApp
+                           // (mettez un nombre si la livraison a un prix fixe)
 };
 
 /* 2. VOS PRODUITS
