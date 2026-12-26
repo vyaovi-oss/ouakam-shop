@@ -6,13 +6,14 @@
   const demo = params.get("demo") === "1";
   const produits = demo
     ? [["Smartphone", 0], ["Écouteurs", 0], ["Ventilateur", 1], ["Mixeur", 1], ["Robinet", 2], ["Pommeau de douche", 2]].map((d, i) => ({ id: "exemple-" + i, nom: "Exemple : " + d[0], marque: "Marque", categorie: CATEGORIES[d[1]], prix: (i + 1) * 10000, description: "Produit d'exemple pour tester le site.", etat: "Neuf", garantie: "", disponible: i !== 3 }))
-    : PRODUITS.filter((p) => p && p.id && p.nom && Number(p.prix) > 0);
+    : PRODUITS.filter((p) => p && p.id && p.nom);
   const CLE = demo ? "ouakam-panier-demo" : "ouakam-panier";
   const suite = demo ? "demo=1" : "";
   const page = (nom, q) => { const s = [q, suite].filter(Boolean).join("&"); return nom + (s ? "?" + s : ""); };
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const fcfa = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
+  const prixTxt = (p) => p.prix > 0 ? fcfa(p.prix) : "Prix bientôt";
   const simple = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const chiffres = String(BOUTIQUE.whatsapp || "").replace(/\D/g, "");
   const numero = BOUTIQUE.whatsappProvisoire ? "" : chiffres; // vide = pas de lien ni de commande
@@ -31,7 +32,7 @@
   let panier = {};
   try { panier = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { panier = {}; }
   function lignes() {
-    return Object.keys(panier).map((id) => ({ p: trouver(id), q: Number(panier[id]) })).filter((l) => l.p && l.p.disponible !== false && l.q > 0);
+    return Object.keys(panier).map((id) => ({ p: trouver(id), q: Number(panier[id]) })).filter((l) => l.p && l.p.prix > 0 && l.p.disponible !== false && l.q > 0);
   }
   function sauver() {
     try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) {}
@@ -83,8 +84,8 @@
         const liste = produits.filter((p) => (!cat || p.categorie === cat) && simple([p.nom, p.marque, p.categorie].join(" ")).includes(simple(q).trim()));
         $("grille").innerHTML = liste.map((p) => {
           const lien = esc(page("produit.html", "id=" + encodeURIComponent(p.id)));
-          return '<article class="carte"><a class="photo" href="' + lien + '" tabindex="-1" aria-hidden="true">' + photo(p) + '</a><div class="infos"><a href="' + lien + '">' + esc(p.nom) + "</a><strong>" + fcfa(p.prix) + "</strong>" +
-            (p.disponible === false ? '<span class="rupture">Rupture de stock</span>' : '<button class="bouton" type="button" data-ajout="' + esc(p.id) + '" aria-label="Ajouter au panier : ' + esc(p.nom) + '">Ajouter au panier</button>') + "</div></article>";
+          return '<article class="carte"><a class="photo" href="' + lien + '" tabindex="-1" aria-hidden="true">' + photo(p) + '</a><div class="infos"><a href="' + lien + '">' + esc(p.nom) + "</a><strong>" + prixTxt(p) + "</strong>" +
+            (p.disponible === false ? '<span class="rupture">Rupture de stock</span>' : !(p.prix > 0) ? '<a class="bouton contour" href="' + lien + '">Voir le produit</a>' : '<button class="bouton" type="button" data-ajout="' + esc(p.id) + '" aria-label="Ajouter au panier : ' + esc(p.nom) + '">Ajouter au panier</button>') + "</div></article>";
         }).join("") || (q
           ? '<div class="vide"><h2>Aucun produit trouvé</h2><p>Essayez un autre mot, ou écrivez-nous.</p>'
           : '<div class="vide"><h2>' + (produits.length ? "Bientôt disponible" : "Ouverture bientôt") + "</h2><p>Nous préparons " + (cat ? "le rayon " + esc(cat) : "nos premiers produits") + ". Revenez très vite.</p>") +
@@ -112,9 +113,9 @@
       document.title = p.nom + " | Ouakam Shop";
       let q = 1;
       const details = [["Marque", p.marque], ["État", p.etat], ["Garantie", p.garantie], ["Livraison à Ouakam", livraison], ["Paiement", "À la réception"]].filter((d) => d[1]);
-      $("fiche").innerHTML = '<div class="photo grande">' + photo(p, true) + '</div><div class="texte"><h1>' + esc(p.nom) + '</h1><p class="prix">' + fcfa(p.prix) + "</p>" +
+      $("fiche").innerHTML = '<div class="photo grande">' + photo(p, true) + '</div><div class="texte"><h1>' + esc(p.nom) + '</h1><p class="prix">' + prixTxt(p) + "</p>" +
         (p.description ? "<p>" + esc(p.description) + "</p>" : "") +
-        (p.disponible === false ? '<p class="rupture">Rupture de stock</p>' : '<div class="ligne"><span>Quantité</span><div class="quantite"><button type="button" id="moins" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div><button class="bouton grand" type="button" id="acheter">Ajouter au panier</button>') +
+        (p.disponible === false ? '<p class="rupture">Rupture de stock</p>' : !(p.prix > 0) ? "<p>Ce produit arrive bientôt en vente.</p>" : '<div class="ligne"><span>Quantité</span><div class="quantite"><button type="button" id="moins" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div><button class="bouton grand" type="button" id="acheter">Ajouter au panier</button>') +
         (numero ? '<a class="bouton grand contour" href="' + wa("Bonjour, j'ai une question sur : " + p.nom) + '">Question sur WhatsApp</a>' : "") +
         "<h2>Caractéristiques</h2><dl>" + details.map((d) => "<div><dt>" + d[0] + "</dt><dd>" + esc(d[1]) + "</dd></div>").join("") + "</dl></div>";
       if ($("acheter")) {

@@ -35,5 +35,40 @@ const BOUTIQUE = {
    tout le monde peut lire ce fichier.
 */
 const PRODUITS = [
-
+  {
+    id: "airpods-4",
+    nom: "Apple AirPods 4",
+    marque: "Apple",
+    categorie: "Électronique",
+    prix: null,                     // À COMPLÉTER : null = "Prix bientôt", non commandable
+    photo: "airpods-4.jpg",
+    description: "Écouteurs sans fil Bluetooth, blancs.",
+    etat: "",                       // À COMPLÉTER : "Neuf" ou "Occasion"
+    garantie: "",
+    disponible: true
+  },
+  {
+    id: "airpods-max-noir",
+    nom: "Apple AirPods Max, noir",
+    marque: "Apple",
+    categorie: "Électronique",
+    prix: null,                     // À COMPLÉTER
+    photo: "airpods-max-noir.jpg",
+    description: "Casque sans fil Bluetooth avec coussinets en tissu.",
+    etat: "",                       // À COMPLÉTER
+    garantie: "",
+    disponible: true
+  },
+  {
+    id: "lave-linge-siemens-iq300",
+    nom: "Lave-linge Siemens iQ300",
+    marque: "Siemens",
+    categorie: "Électroménager",
+    prix: null,                     // À COMPLÉTER
+    photo: "lave-linge-siemens-iq300.jpg",
+    description: "Machine à laver à chargement frontal, blanche. Essorage jusqu'à 1400 tours par minute.",
+    etat: "",                       // À COMPLÉTER
+    garantie: "",
+    disponible: true
+  }
 ];

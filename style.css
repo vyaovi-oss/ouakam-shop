@@ -49,6 +49,7 @@ main.info>*{max-width:680px}
 .bouton{min-height:44px;padding:8px 18px;border:1px solid #0b2a5b;border-radius:4px;background:#0b2a5b;color:#fff;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .bouton:hover{background:#163f80}
 .infos .bouton{padding:8px;font-size:14px}
+.infos a.contour{color:#0b2a5b}
 .grand{min-height:48px;width:100%}
 .contour{background:#fff;color:#0b2a5b}
 .contour:hover{background:#f3f5f7}
