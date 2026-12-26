@@ -9,7 +9,14 @@
     : PRODUITS.filter((p) => p && p.id && p.nom);
   const CLE = demo ? "ouakam-panier-demo" : "ouakam-panier";
   const suite = demo ? "demo=1" : "";
-  const page = (nom, q) => { const s = [q, suite].filter(Boolean).join("&"); return nom + (s ? "?" + s : ""); };
+  // Adresses propres en ligne (/contact) ; avec .html quand on ouvre le dossier sur l'ordinateur
+  const local = location.protocol === "file:";
+  const adresse = (nom) => local ? nom : "/" + nom.replace(/^index\.html$/, "").replace(/\.html$/, "");
+  const page = (nom, q) => { const s = [q, suite].filter(Boolean).join("&"); return adresse(nom) + (s ? "?" + s : ""); };
+  if (local) document.querySelectorAll('main a[href^="/"], section a[href^="/"]').forEach((a) => {
+    a.setAttribute("href", a.getAttribute("href").replace(/^\/([a-z0-9-]*)/, (m, n) => (n || "index") + ".html"));
+  });
+  else if (/\.html$/.test(location.pathname)) history.replaceState(null, "", adresse(location.pathname.split("/").pop()) + location.search + location.hash);
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const fcfa = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
@@ -56,7 +63,7 @@
     '<div class="bandeau"><div class="large"><span>Livraison à Ouakam : <strong>' + livraison.replace("À partir", "à partir") + '</strong>. Paiement à la réception.</span>' +
     contactWa("WhatsApp : ") + "</div></div>" +
     '<div class="large barre"><a class="logo" href="' + page("index.html") + '"><img src="logo.svg" alt="Ouakam Shop, accueil" width="168" height="46"></a>' +
-    '<form class="recherche" role="search" action="index.html">' + (demo ? '<input type="hidden" name="demo" value="1">' : "") +
+    '<form class="recherche" role="search" action="' + adresse("index.html") + '">' + (demo ? '<input type="hidden" name="demo" value="1">' : "") +
     '<input type="search" name="q" id="q" aria-label="Rechercher un produit" placeholder="Rechercher un produit"><button aria-label="Rechercher"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>' +
     '<a class="panier" href="' + page("panier.html") + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7.5H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16" cy="19.5" r="1.3"/></svg><span id="compteur" aria-live="polite">Panier</span></a></div><nav class="menu large" aria-label="Menu">' + liens + "</nav>";
   $("pied").innerHTML = '<div class="large"><div><strong>Ouakam Shop</strong><br>' + esc(BOUTIQUE.adresse) + "</div>" +
