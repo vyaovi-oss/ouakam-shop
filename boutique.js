@@ -47,8 +47,8 @@
     ? '<img src="images/' + encodeURIComponent(p.photo) + '" alt="' + esc(p.nom) + '"' + (prefixe ? "" : ' loading="lazy"') + ">"
     : "<span>Photo à venir</span>";
 
-  const MENU = [["index.html", "Produits"], ["commander.html", "Comment commander"], ["livraison.html", "Livraison et paiement"], ["contact.html", "Contact"]];
-  const ici = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  const MENU = [["index.html", "Produits"], ["commander.html", "Comment commander"], ["livraison.html", "Livraison et paiement"], ["conseils.html", "Conseils"], ["contact.html", "Contact"]];
+  const ici = (document.body.dataset.menu || "").replace(".html", "") || location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
   const liens = MENU.map((m) => '<a href="' + page(m[0]) + '"' + (m[0].replace(".html", "") === ici ? ' aria-current="page"' : "") + ">" + m[1] + "</a>").join("");
 
   /* En-tête et pied de page */

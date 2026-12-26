@@ -100,3 +100,12 @@ aside .total{border-top:1px solid #dde1e6;padding-top:12px;font-size:18px;font-w
   .infos{padding:12px}
   #fiche,#commande,.champs{grid-template-columns:minmax(0,1fr)}
 }
+
+.info h3{margin:18px 0 4px;font-size:16px}
+.info ol,.info ul{padding-left:24px;margin:0 0 14px}
+.encart{margin-top:32px;padding:20px;border:1px solid #dde1e6;border-radius:4px;background:#f3f5f7}
+.encart p{margin:6px 0 0}
+.liste article{padding:20px 0;border-top:1px solid #dde1e6}
+.liste h2{margin:0 0 6px;font-size:18px}
+.liste p{margin:0;color:#4a525c}
+.info h1{margin-bottom:14px}
