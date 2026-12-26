@@ -101,6 +101,10 @@
         document.querySelector(".titre").textContent = cat || "Nos produits";
         [...$("categories").children].find((x) => x.dataset.cat === cat).focus();
       });
+      document.querySelectorAll("[data-rayon]").forEach((a) => a.addEventListener("click", (e) => {
+        const b = [...$("categories").children].find((y) => y.dataset.cat === a.dataset.rayon); if (!b) return;
+        e.preventDefault(); b.click(); $("produits").scrollIntoView();
+      }));
       $("grille").addEventListener("click", (e) => {
         const b = e.target.closest("[data-ajout]"); if (!b) return;
         ajouter(b.dataset.ajout, 1); b.textContent = "Ajouté";

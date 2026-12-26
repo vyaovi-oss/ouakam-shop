@@ -115,7 +115,11 @@ aside .total{border-top:1px solid #dde1e6;padding-top:12px;font-size:18px;font-w
 .banniere h1{font-size:42px;line-height:1.12;letter-spacing:-.02em;color:#0b2a5b;text-wrap:balance}
 .banniere p{margin:14px 0 24px;font-size:18px;max-width:34em}
 .banniere .bouton{width:auto;padding:12px 28px;font-size:16px}
-.banniere img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain;padding:18px 0}
+.vitrine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:28px 0;max-width:460px;width:100%;justify-self:end}
+.vitrine a{display:flex;flex-direction:column;background:#fff;border:1px solid #d3deeb;border-radius:6px;overflow:hidden;color:#0b2a5b;font-weight:500;text-align:center;text-decoration:none}
+.vitrine a:hover{border-color:#0b2a5b}
+.vitrine img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:8px}
+.vitrine span{padding:4px 6px 12px}
 .titre{margin:0 0 6px;font-size:24px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -124,5 +128,5 @@ html{scroll-behavior:smooth}
   .banniere h1{font-size:32px}
   .banniere p{margin:10px 0 18px;font-size:16px}
   .banniere .bouton{width:100%}
-  .banniere img{max-height:240px;padding:12px 0}
+  .vitrine{max-width:none;padding:20px 0 24px;gap:10px}
 }
