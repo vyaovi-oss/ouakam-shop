@@ -40,11 +40,11 @@
   $("entete").innerHTML =
     '<div class="bandeau"><div class="large"><span>Livraison à Ouakam, paiement à la réception</span>' +
     (numero ? '<a href="' + wa("Bonjour, j'ai une question.") + '">WhatsApp : +' + esc(numero) + "</a>" : "") + "</div></div>" +
-    '<div class="large barre"><a class="logo" href="' + page("index.html") + '">Ouakam.Shop</a>' +
+    '<div class="large barre"><a class="logo" href="' + page("index.html") + '"><img src="logo.svg" alt="Ouakam Shop, accueil" width="168" height="46"></a>' +
     '<form class="recherche" role="search" action="index.html">' + (demo ? '<input type="hidden" name="demo" value="1">' : "") +
     '<input type="search" name="q" id="q" aria-label="Rechercher un produit" placeholder="Rechercher un produit"><button aria-label="Rechercher"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>' +
     '<a class="panier" href="' + page("panier.html") + '"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7.5H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16" cy="19.5" r="1.3"/></svg><span id="compteur" aria-live="polite">Panier</span></a></div>';
-  $("pied").innerHTML = '<div class="large"><div><strong>Ouakam.Shop</strong><br>' + esc(BOUTIQUE.adresse) + "</div>" +
+  $("pied").innerHTML = '<div class="large"><div><strong>Ouakam Shop</strong><br>' + esc(BOUTIQUE.adresse) + "</div>" +
     (numero || BOUTIQUE.horaires ? "<div><strong>Contact</strong><br>" + (numero ? '<a href="' + wa("Bonjour, j'ai une question.") + '">WhatsApp : +' + esc(numero) + "</a><br>" : "") + esc(BOUTIQUE.horaires) + "</div>" : "") +
     "<div><strong>Paiement à la réception</strong><br>Espèces, Wave, Orange Money</div></div>";
   compteur();
@@ -87,7 +87,7 @@
     if (!p) {
       $("fiche").innerHTML = '<div class="vide"><h1>Produit introuvable</h1><p>Il n\'est peut-être plus en vente.</p></div>';
     } else {
-      document.title = p.nom + " | Ouakam.Shop";
+      document.title = p.nom + " | Ouakam Shop";
       let q = 1;
       const details = [["Marque", p.marque], ["État", p.etat], ["Garantie", p.garantie], ["Livraison", "À Ouakam"], ["Paiement", "À la réception"]].filter((d) => d[1]);
       $("fiche").innerHTML = '<div class="photo grande">' + photo(p, true) + '</div><div class="texte"><h1>' + esc(p.nom) + '</h1><p class="prix">' + fcfa(p.prix) + "</p>" +
@@ -127,7 +127,7 @@
     $("commande").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData($("commande"));
-      const texte = "Bonjour Ouakam.Shop, je veux commander :\n" +
+      const texte = "Bonjour Ouakam Shop, je veux commander :\n" +
         lignes().map((l) => "- " + l.q + " x " + l.p.nom + " : " + fcfa(l.p.prix * l.q)).join("\n") +
         "\nLivraison : " + $("frais").textContent + "\n" + $("labelTotal").textContent + " : " + fcfa(total()) +
         "\n\nNom : " + f.get("nom") + "\nTéléphone : " + f.get("tel") + "\nAdresse : " + f.get("lieu") + "\nPaiement : " + f.get("paiement");
