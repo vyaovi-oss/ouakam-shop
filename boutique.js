@@ -1,11 +1,11 @@
 /* Fonctionnement du site : ne pas modifier */
 (function () {
   "use strict";
-  const CATEGORIES = ["Téléphones", "Télé et son", "Froid", "Cuisine", "Maison"];
+  const CATEGORIES = ["Électronique", "Électroménager", "Maison et sanitaire"];
   const params = new URLSearchParams(location.search);
   const demo = params.get("demo") === "1";
   const produits = demo
-    ? CATEGORIES.map((c, i) => ({ id: "exemple-" + i, nom: "Exemple : " + c, marque: "Marque", categorie: c, prix: (i + 1) * 10000, description: "Produit d'exemple pour tester le site.", etat: "Neuf", garantie: "", disponible: i !== 3 }))
+    ? [["Smartphone", 0], ["Écouteurs", 0], ["Ventilateur", 1], ["Mixeur", 1], ["Robinet", 2], ["Pommeau de douche", 2]].map((d, i) => ({ id: "exemple-" + i, nom: "Exemple : " + d[0], marque: "Marque", categorie: CATEGORIES[d[1]], prix: (i + 1) * 10000, description: "Produit d'exemple pour tester le site.", etat: "Neuf", garantie: "", disponible: i !== 3 }))
     : PRODUITS.filter((p) => p && p.id && p.nom && Number(p.prix) > 0);
   const CLE = demo ? "ouakam-panier-demo" : "ouakam-panier";
   const suite = demo ? "demo=1" : "";
@@ -67,13 +67,10 @@
 
   /* Accueil */
   if ($("grille")) {
-    let cat = "", q = params.get("q") || "";
+    let q = params.get("q") || "";
+    let cat = CATEGORIES.includes(params.get("cat")) ? params.get("cat") : "";
     $("q").value = q;
-    if (!produits.length) {
-      $("grille").innerHTML = '<div class="vide"><h2>Ouverture bientôt</h2><p>Nous préparons nos premiers produits. Revenez très vite.</p>' +
-        (numero ? '<a class="bouton" href="' + wa("Bonjour, je cherche un produit : ") + '">Demander un produit sur WhatsApp</a>' : "") + "</div>";
-    } else {
-      const presentes = [...new Set(CATEGORIES.concat(produits.map((p) => p.categorie)))].filter((c) => c && produits.some((p) => p.categorie === c));
+    const presentes = [...new Set(CATEGORIES.concat(produits.map((p) => p.categorie)))].filter(Boolean);
       const dessiner = () => {
         $("categories").innerHTML = [""].concat(presentes).map((c) => '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c || "Tous les produits") + "</button>").join("");
         const liste = produits.filter((p) => (!cat || p.categorie === cat) && simple([p.nom, p.marque, p.categorie].join(" ")).includes(simple(q).trim()));
@@ -81,7 +78,10 @@
           const lien = esc(page("produit.html", "id=" + encodeURIComponent(p.id)));
           return '<article class="carte"><a class="photo" href="' + lien + '" tabindex="-1" aria-hidden="true">' + photo(p) + '</a><div class="infos"><a href="' + lien + '">' + esc(p.nom) + "</a><strong>" + fcfa(p.prix) + "</strong>" +
             (p.disponible === false ? '<span class="rupture">Rupture de stock</span>' : '<button class="bouton" type="button" data-ajout="' + esc(p.id) + '" aria-label="Ajouter au panier : ' + esc(p.nom) + '">Ajouter au panier</button>') + "</div></article>";
-        }).join("") || '<div class="vide"><h2>Aucun produit trouvé</h2><p>Essayez un autre mot, ou écrivez-nous.</p></div>';
+        }).join("") || (q
+          ? '<div class="vide"><h2>Aucun produit trouvé</h2><p>Essayez un autre mot, ou écrivez-nous.</p>'
+          : '<div class="vide"><h2>' + (produits.length ? "Bientôt disponible" : "Ouverture bientôt") + "</h2><p>Nous préparons " + (cat ? "le rayon " + esc(cat) : "nos premiers produits") + ". Revenez très vite.</p>") +
+          (numero ? '<a class="bouton" href="' + wa("Bonjour, je cherche un produit : ") + '">Demander un produit sur WhatsApp</a>' : "") + "</div>";
       };
       $("categories").addEventListener("click", (e) => {
         const b = e.target.closest("[data-cat]"); if (!b) return;
@@ -94,7 +94,6 @@
         setTimeout(() => { b.textContent = "Ajouter au panier"; }, 1500);
       });
       dessiner();
-    }
   }
 
   /* Fiche produit */
