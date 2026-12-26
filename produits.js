@@ -4,7 +4,9 @@
 
 /* 1. VOTRE BOUTIQUE */
 const BOUTIQUE = {
-  whatsapp: "",          // avec 221, sans + ni espace. Exemple : "221770000000"
+  whatsapp: "221770000000",   // avec 221, sans + ni espace
+  whatsappProvisoire: true,   // mettez false quand le vrai numéro est prêt
+  email: "serviceclient@ouakam.shop",
   adresse: "Ouakam, Dakar",
   horaires: "",          // Exemple : "Lundi au samedi, 9h à 20h"
   livraisonAPartirDe: 650, // prix minimum de la livraison, en FCFA
