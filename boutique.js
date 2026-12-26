@@ -13,7 +13,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const fcfa = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
-  const prixTxt = (p) => p.prix > 0 ? fcfa(p.prix) : "Prix bientôt";
+  const prixTxt = (p) => p.prix > 0 ? fcfa(p.prix) : "Prix à confirmer";
   const simple = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const chiffres = String(BOUTIQUE.whatsapp || "").replace(/\D/g, "");
   const numero = BOUTIQUE.whatsappProvisoire ? "" : chiffres; // vide = pas de lien ni de commande
@@ -32,7 +32,7 @@
   let panier = {};
   try { panier = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { panier = {}; }
   function lignes() {
-    return Object.keys(panier).map((id) => ({ p: trouver(id), q: Number(panier[id]) })).filter((l) => l.p && l.p.prix > 0 && l.p.disponible !== false && l.q > 0);
+    return Object.keys(panier).map((id) => ({ p: trouver(id), q: Number(panier[id]) })).filter((l) => l.p && l.p.disponible !== false && l.q > 0);
   }
   function sauver() {
     try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) {}
@@ -85,7 +85,7 @@
         $("grille").innerHTML = liste.map((p) => {
           const lien = esc(page("produit.html", "id=" + encodeURIComponent(p.id)));
           return '<article class="carte"><a class="photo" href="' + lien + '" tabindex="-1" aria-hidden="true">' + photo(p) + '</a><div class="infos"><a href="' + lien + '">' + esc(p.nom) + "</a><strong>" + prixTxt(p) + "</strong>" +
-            (p.disponible === false ? '<span class="rupture">Rupture de stock</span>' : !(p.prix > 0) ? '<a class="bouton contour" href="' + lien + '">Voir le produit</a>' : '<button class="bouton" type="button" data-ajout="' + esc(p.id) + '" aria-label="Ajouter au panier : ' + esc(p.nom) + '">Ajouter au panier</button>') + "</div></article>";
+            (p.disponible === false ? '<span class="rupture">Rupture de stock</span>' : '<button class="bouton" type="button" data-ajout="' + esc(p.id) + '" aria-label="Ajouter au panier : ' + esc(p.nom) + '">Ajouter au panier</button>') + "</div></article>";
         }).join("") || (q
           ? '<div class="vide"><h2>Aucun produit trouvé</h2><p>Essayez un autre mot, ou écrivez-nous.</p>'
           : '<div class="vide"><h2>' + (produits.length ? "Bientôt disponible" : "Ouverture bientôt") + "</h2><p>Nous préparons " + (cat ? "le rayon " + esc(cat) : "nos premiers produits") + ". Revenez très vite.</p>") +
@@ -115,13 +115,14 @@
       const details = [["Marque", p.marque], ["État", p.etat], ["Garantie", p.garantie], ["Livraison à Ouakam", livraison], ["Paiement", "À la réception"]].filter((d) => d[1]);
       $("fiche").innerHTML = '<div class="photo grande">' + photo(p, true) + '</div><div class="texte"><h1>' + esc(p.nom) + '</h1><p class="prix">' + prixTxt(p) + "</p>" +
         (p.description ? "<p>" + esc(p.description) + "</p>" : "") +
-        (p.disponible === false ? '<p class="rupture">Rupture de stock</p>' : !(p.prix > 0) ? "<p>Ce produit arrive bientôt en vente.</p>" : '<div class="ligne"><span>Quantité</span><div class="quantite"><button type="button" id="moins" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div><button class="bouton grand" type="button" id="acheter">Ajouter au panier</button>') +
+        (p.disponible === false ? '<p class="rupture">Rupture de stock</p>' : '<div class="ligne"><span>Quantité</span><div class="quantite"><button type="button" id="moins" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div><button class="bouton grand" type="button" id="acheter">Commander</button><button class="bouton grand contour" type="button" id="ajouter">Ajouter au panier</button>') +
         (numero ? '<a class="bouton grand contour" href="' + wa("Bonjour, j'ai une question sur : " + p.nom) + '">Question sur WhatsApp</a>' : "") +
         "<h2>Caractéristiques</h2><dl>" + details.map((d) => "<div><dt>" + d[0] + "</dt><dd>" + esc(d[1]) + "</dd></div>").join("") + "</dl></div>";
       if ($("acheter")) {
         $("moins").onclick = () => { q = Math.max(1, q - 1); $("qte").textContent = q; };
         $("plus").onclick = () => { q = Math.min(99, q + 1); $("qte").textContent = q; };
-        $("acheter").onclick = () => { ajouter(p.id, q); location.href = page("panier.html"); };
+        $("acheter").onclick = () => { if (!panier[p.id]) ajouter(p.id, q); else { panier[p.id] = Math.max(q, panier[p.id]); sauver(); } location.href = page("panier.html"); };
+        $("ajouter").onclick = () => { ajouter(p.id, q); $("ajouter").textContent = "Ajouté au panier"; setTimeout(() => { $("ajouter").textContent = "Ajouter au panier"; }, 1500); };
       }
     }
   }
@@ -130,15 +131,17 @@
   if ($("articles")) {
     const frais = BOUTIQUE.fraisLivraison;
     const connus = typeof frais === "number";
-    const total = () => lignes().reduce((s, l) => s + l.p.prix * l.q, 0) + (connus ? frais : 0);
+    const total = () => lignes().reduce((s, l) => s + (l.p.prix || 0) * l.q, 0) + (connus ? frais : 0);
+    const sansPrix = () => lignes().some((l) => !(l.p.prix > 0));
+    const totalTxt = () => sansPrix() ? "À confirmer" : fcfa(total());
     const dessiner = () => {
       const l = lignes();
       $("commande").hidden = !l.length;
-      $("articles").innerHTML = l.map(({ p, q }) => '<div class="article"><div class="photo mini">' + photo(p) + '</div><div class="nom"><strong>' + esc(p.nom) + "</strong><br>" + fcfa(p.prix) + '<br><button type="button" class="lien" data-id="' + esc(p.id) + '" data-n="0" aria-label="Retirer : ' + esc(p.nom) + '">Retirer</button></div><div class="quantite"><button type="button" data-id="' + esc(p.id) + '" data-n="' + (q - 1) + '" aria-label="Diminuer : ' + esc(p.nom) + '">−</button><span>' + q + '</span><button type="button" data-id="' + esc(p.id) + '" data-n="' + Math.min(99, q + 1) + '" aria-label="Augmenter : ' + esc(p.nom) + '">+</button></div></div>').join("") ||
+      $("articles").innerHTML = l.map(({ p, q }) => '<div class="article"><div class="photo mini">' + photo(p) + '</div><div class="nom"><strong>' + esc(p.nom) + "</strong><br>" + prixTxt(p) + '<br><button type="button" class="lien" data-id="' + esc(p.id) + '" data-n="0" aria-label="Retirer : ' + esc(p.nom) + '">Retirer</button></div><div class="quantite"><button type="button" data-id="' + esc(p.id) + '" data-n="' + (q - 1) + '" aria-label="Diminuer : ' + esc(p.nom) + '">−</button><span>' + q + '</span><button type="button" data-id="' + esc(p.id) + '" data-n="' + Math.min(99, q + 1) + '" aria-label="Augmenter : ' + esc(p.nom) + '">+</button></div></div>').join("") ||
         '<div class="vide"><h2>Votre panier est vide</h2><a class="bouton" href="' + page("index.html") + '">Voir les produits</a></div>';
-      $("sousTotal").textContent = fcfa(l.reduce((s, x) => s + x.p.prix * x.q, 0));
+      $("sousTotal").textContent = sansPrix() ? "À confirmer" : fcfa(l.reduce((s, x) => s + x.p.prix * x.q, 0));
       $("frais").textContent = livraison;
-      $("total").textContent = fcfa(total());
+      $("total").textContent = totalTxt();
       $("labelTotal").textContent = connus ? "Total" : "Total hors livraison";
     };
     $("articles").addEventListener("click", (e) => {
@@ -151,8 +154,8 @@
       e.preventDefault();
       const f = new FormData($("commande"));
       const texte = "Bonjour Ouakam Shop, je veux commander :\n" +
-        lignes().map((l) => "- " + l.q + " x " + l.p.nom + " : " + fcfa(l.p.prix * l.q)).join("\n") +
-        "\nLivraison : " + $("frais").textContent + "\n" + $("labelTotal").textContent + " : " + fcfa(total()) +
+        lignes().map((l) => "- " + l.q + " x " + l.p.nom + " : " + (l.p.prix > 0 ? fcfa(l.p.prix * l.q) : "prix à confirmer")).join("\n") +
+        "\nLivraison : " + $("frais").textContent + "\n" + $("labelTotal").textContent + " : " + totalTxt() +
         "\n\nNom : " + f.get("nom") + "\nTéléphone : " + f.get("tel") + "\nAdresse : " + f.get("lieu") + "\nPaiement : " + f.get("paiement");
       if (!numero) { $("info").textContent = "Les commandes ouvrent bientôt. Merci de revenir un peu plus tard."; return; }
       location.href = wa(texte.replace(/\u00a0/g, " "));

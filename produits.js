@@ -4,8 +4,8 @@
 
 /* 1. VOTRE BOUTIQUE */
 const BOUTIQUE = {
-  whatsapp: "221770000000",   // avec 221, sans + ni espace
-  whatsappProvisoire: true,   // mettez false quand le vrai numéro est prêt
+  whatsapp: "221772063600",   // avec 221, sans + ni espace
+  whatsappProvisoire: false,  // true = numéro affiché mais commandes bloquées
   email: "serviceclient@ouakam.shop",
   adresse: "Ouakam, Dakar",
   horaires: "",          // Exemple : "Lundi au samedi, 9h à 20h"
@@ -40,7 +40,7 @@ const PRODUITS = [
     nom: "Apple AirPods 4",
     marque: "Apple",
     categorie: "Électronique",
-    prix: null,                     // À COMPLÉTER : null = "Prix bientôt", non commandable
+    prix: null,                     // À COMPLÉTER : null = "Prix à confirmer"
     photo: "airpods-4.jpg",
     description: "Écouteurs sans fil Bluetooth, blancs.",
     etat: "",                       // À COMPLÉTER : "Neuf" ou "Occasion"
